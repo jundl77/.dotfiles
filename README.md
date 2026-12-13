@@ -79,3 +79,16 @@ syntastic/YouCompleteMe instead.
   comment binding.
 - On macOS, install [Homebrew](https://brew.sh) first; on Windows, `winget`
   (ships with Windows 11) and Python 3 are the only prerequisites.
+
+## Guide Overlay (Windows)
+
+A small Rust/Win32 tool for temporary assistant-controlled desktop markers.
+Source, commands, limitations, and validation are in [tools/guide-overlay](tools/guide-overlay/README.md).
+Run windows/install-guide-overlay.ps1 in PowerShell to build and install it.
+The installer copies the executable to LocalAppData/Programs/GuideOverlay and
+adds the workflow from [codex/guide-overlay.md](codex/guide-overlay.md) to the
+user's global Codex AGENTS.md, preserving other instructions. New Codex sessions
+can discover the tool there. It adds no startup task or background capture.
+
+Requires the Rust MSVC toolchain and Visual Studio C++ build tools to build.
+The installed executable needs no Rust runtime. Generated binaries remain untracked.
